@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Luxury Car Gallery</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #080808, #252525, #080808);
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    text-align: center;
+    padding: 30px 15px;
+    width: 100%;
+}
+
+h1 {
+    color: #d4af37;
+    font-size: 35px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #cccccc;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.card {
+    width: 550px;
+    max-width: 100%;
+    margin: auto;
+    padding: 20px;
+
+    background: #171717;
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(212, 175, 55, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+
+    border-radius: 12px;
+    border: 2px solid #444;
+    transition: 0.4s;
+}
+
+#counter {
+    color: #d4af37;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 15px;
+
+    background: #d4af37;
+    color: #111;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card img {
+        height: 230px;
+    }
+
+    button {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+}
+
+    </style>
+    
+</head>
+<body>
+
+    <div class="main-container">
+
+        <h1>ELITE LUXURY CAR GALLERY</h1>
+        <p class="subtitle">Experience The World Of Luxury</p>
+
+        <div class="card">
+
+            <img id="myimg" src="" alt="Luxury Car">
+
+            <p id="counter">1 / 10</p>
+
+            <div class="button-container">
+                <button onclick="handleprev()">❮ Previous</button>
+                <button onclick="handlenext()">Next ❯</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        let myimages = [
+            "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000",
+            "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1000",
+            "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000",
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000",
+            "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=1000",
+            "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000",
+            "https://images.unsplash.com/photo-1563720223185-11003d516935?w=1000",
+            "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1000",
+            "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=1000"
+        ];
+
+        let index = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            showImage();
+        });
+
+        function showImage() {
+            document.getElementById("myimg").src = myimages[index];
+
+            document.getElementById("counter").innerText =
+                (index + 1) + " / " + myimages.length;
+        }
+
+        function handlenext() {
+            index++;
+
+            if (index >= myimages.length) {
+                index = 0;
+            }
+
+            showImage();
+            console.log("Next:", index);
+        }
+
+        function handleprev() {
+            index--;
+
+            if (index < 0) {
+                index = myimages.length - 1;
+            }
+
+            showImage();
+            console.log("Previous:", index);
+        }
+    </script>
+
+</body>
+</html>
